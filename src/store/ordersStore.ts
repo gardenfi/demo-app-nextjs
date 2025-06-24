@@ -1,5 +1,5 @@
 import { OrderStatus, OrderWithStatus, ParseOrderStatus } from "@gardenfi/core";
-import { BlockchainType, IOrderbook } from "@gardenfi/orderbook";
+import { BlockchainType, IOrderbook, MatchedOrder } from "@gardenfi/orderbook";
 import { create } from "zustand";
 import {
   getLatestUpdatedOrder,
@@ -15,6 +15,15 @@ type OrdersStore = {
     totalItems: number;
     error: string;
     perPage: number;
+    fetchAndSetOrders: (
+      orderBook: IOrderbook,
+      connectedWallets: {
+        [key in BlockchainType]: string;
+      }
+    ) => Promise<void>;
+    loadMore: (orderBook: IOrderbook, connectedWallets: {
+      [key in BlockchainType]: string;
+    }) => Promise<void>;
     fetchAndSetOrders: (
       orderBook: IOrderbook,
       connectedWallets: {
@@ -56,18 +65,16 @@ export const ordersStore = create<OrdersStore>((set, get) => ({
     orders: [],
     totalItems: 0,
     error: "",
-    perPage: 2,
-    isLoading: false,
-    fetchAndSetOrders: async (orderBook, connectedWallets: {
-      [key in BlockchainType]: string;
-    }) => {
+    perPage: 4,
+
+    fetchAndSetOrders: async (
+      orderBook: IOrderbook, connectedWallets: {
+        [key in BlockchainType]: string;
+      }) => {
       const state = get();
       const blockNumbers = blockNumberStore.getState().blockNumbers;
       if (!blockNumbers) return;
-
-      set(prev => ({ ordersHistory: { ...prev.ordersHistory, isLoading: true } }));
-
-      const allOrders: OrderWithStatus[] = [];
+      const transactions: MatchedOrder[] = [];
       let totalItems = 0;
 
       for (const [, address] of Object.entries(connectedWallets)) {
@@ -75,19 +82,29 @@ export const ordersStore = create<OrdersStore>((set, get) => ({
         const res = await orderBook.getMatchedOrders(address, "all", {
           per_page: state.ordersHistory.perPage,
         });
-
         if (!res.ok) {
-          continue;
+          set((prev) => ({
+            ordersHistory: {
+              ...prev.ordersHistory,
+              error: res.error || "Error fetching orders",
+            },
+          }));
+          return;
         }
-
         totalItems += res.val.total_items;
-
-        const ordersWithStatus = res.val.data
-          .map((order) => {
-            const { source_swap, destination_swap } = order;
-            const sourceBlockNumber = blockNumbers[source_swap.chain];
-            const destinationBlockNumber = blockNumbers[destination_swap.chain];
-            if (!sourceBlockNumber || !destinationBlockNumber) return;
+        transactions.push(...res.val.data);
+      }
+      transactions.sort(
+        (a, b) =>
+          new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      );
+      set({ transactions, totalItems });
+      const ordersWithStatus = transactions
+        .map((order) => {
+          const { source_swap, destination_swap } = order;
+          const sourceBlockNumber = blockNumbers[source_swap.chain];
+          const destinationBlockNumber = blockNumbers[destination_swap.chain];
+          if (!sourceBlockNumber || !destinationBlockNumber) return;
 
             return {
               ...order,
@@ -100,45 +117,25 @@ export const ordersStore = create<OrdersStore>((set, get) => ({
           })
           .filter(Boolean) as OrderWithStatus[];
 
-        allOrders.push(...ordersWithStatus);
-      }
-
-      allOrders.sort((a, b) =>
-        new Date(b.create_order.created_at).getTime() -
-        new Date(a.create_order.created_at).getTime()
-      );
-
-      set(state => ({
-        pendingOrders: mergeOrders(state.pendingOrders, allOrders),
-        orderInProgress: state.orderInProgress
-          ? (() => {
-            const foundOrder = allOrders.find(
-              (o) =>
-                o.create_order.create_id ===
-                state.orderInProgress?.create_order.create_id
-            );
-            return foundOrder
-              ? getLatestUpdatedOrder(foundOrder, state.orderInProgress)
-              : state.orderInProgress;
-          })()
-          : state.orderInProgress,
+      set({
+        pendingOrders: mergeOrders(state.pendingOrders, ordersWithStatus),
         ordersHistory: {
           ...state.ordersHistory,
-          orders: mergeOrders(allOrders, state.ordersHistory.orders),
-          totalItems,
+          orders: mergeOrders(ordersWithStatus, state.ordersHistory.orders),
+          totalItems: totalItems,
           error: "",
-          isLoading: false,
+          perPage: 4,
         },
       }));
     },
-    loadMore: async (orderBook, connectedWallets) => {
+    loadMore: async (orderBook, address) => {
       set((prev) => ({
         ordersHistory: {
           ...prev.ordersHistory,
           perPage: prev.ordersHistory.perPage + 2,
         },
       }));
-      await get().ordersHistory.fetchAndSetOrders(orderBook, connectedWallets);
+      await get().ordersHistory.fetchAndSetOrders(orderBook, address);
     },
   },
 
@@ -150,6 +147,15 @@ export const ordersStore = create<OrdersStore>((set, get) => ({
       ),
       orderInProgress: state.orderInProgress
         ? (() => {
+          const foundOrder = orders.find(
+            (o) =>
+              o.create_order.create_id ===
+              state.orderInProgress?.create_order.create_id
+          );
+          return foundOrder
+            ? getLatestUpdatedOrder(foundOrder, state.orderInProgress)
+            : state.orderInProgress;
+        })()
           const foundOrder = orders.find(
             (o) =>
               o.create_order.create_id ===
@@ -182,6 +188,7 @@ export const ordersStore = create<OrdersStore>((set, get) => ({
       orderInProgress:
         state.orderInProgress &&
           order.create_order.create_id ===
+          order.create_order.create_id ===
           state.orderInProgress.create_order.create_id
           ? getLatestUpdatedOrder(order, state.orderInProgress)
           : order,
@@ -200,6 +207,7 @@ export const ordersStore = create<OrdersStore>((set, get) => ({
       ),
       orderInProgress:
         state.orderInProgress &&
+          order.create_order.create_id ===
           order.create_order.create_id ===
           state.orderInProgress.create_order.create_id
           ? getLatestUpdatedOrder(order, state.orderInProgress)

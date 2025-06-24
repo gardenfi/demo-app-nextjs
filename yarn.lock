@@ -266,19 +266,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gardenfi/core@npm:2.1.8":
-  version: 2.1.8
-  resolution: "@gardenfi/core@npm:2.1.8"
+"@gardenfi/core@npm:2.1.11":
+  version: 2.1.11
+  resolution: "@gardenfi/core@npm:2.1.11"
   dependencies:
     "@catalogfi/wallets": "npm:^0.2.59"
-    "@gardenfi/orderbook": "npm:2.1.4-beta.4"
+    "@gardenfi/orderbook": "npm:2.1.7"
     "@gardenfi/utils": "npm:2.1.3"
     bignumber.js: "npm:^9.1.2"
     bitcoinjs-lib: "npm:^6.1.6"
     starknet: "npm:6.23.1"
     tiny-secp256k1: "npm:^2.2.3"
     varuint-bitcoin: "npm:^1.1.2"
-  checksum: 10c0/a5c4b39ea88754564bb262472f68ef295990246ff3e4e5f08357feeb4886831ddf7391db0667d822713adc129c63b9fdaa5150f0dbad8c6192423f41074179ac
+  checksum: 10c0/22c4e3379e3b7c05b6f625e8d24b13ed2e4b03169d15619ebb05941657a4f5f145dcf0de436d5d3ca7ffbe5cf7df8572e6f1be71912b706b5af9acc7d1be0b62
   languageName: node
   linkType: hard
 
@@ -301,43 +301,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gardenfi/orderbook@npm:2.1.4-beta.4":
-  version: 2.1.4-beta.4
-  resolution: "@gardenfi/orderbook@npm:2.1.4-beta.4"
+"@gardenfi/orderbook@npm:2.1.7":
+  version: 2.1.7
+  resolution: "@gardenfi/orderbook@npm:2.1.7"
   dependencies:
     "@gardenfi/utils": "npm:2.1.3"
     bufferutil: "npm:^4.0.8"
     siwe: "npm:^2.1.4"
     utf-8-validate: "npm:^6.0.3"
     ws: "npm:^8.14.2"
-  checksum: 10c0/0768ba166a114830ab9d81653511b13f426e790d60a64b3883b8ea829cd47a972235ed640a97092fa7736d389b774a5d09385474c9e1ba1362b2fc9018893942
+  checksum: 10c0/71330da4a4f734535c6042755bfa9915d9734a62963604440410c6e98b0c2bfb1015dc71a6f154c5d04ce6c18c7feef1c106a2443efef26ada7b2ca07c018b01
   languageName: node
   linkType: hard
 
-"@gardenfi/orderbook@npm:2.1.6":
-  version: 2.1.6
-  resolution: "@gardenfi/orderbook@npm:2.1.6"
-  dependencies:
-    "@gardenfi/utils": "npm:2.1.3"
-    bufferutil: "npm:^4.0.8"
-    siwe: "npm:^2.1.4"
-    utf-8-validate: "npm:^6.0.3"
-    ws: "npm:^8.14.2"
-  checksum: 10c0/3340b1a56b4570bc6708275a48c52dfd2e8aa9bdc57ef083f7eaac365ab8eed597535404f28935134cfd4ece5edb033db8b93f18794b291e4576b2fafd7878ea
-  languageName: node
-  linkType: hard
-
-"@gardenfi/react-hooks@npm:2.1.9":
-  version: 2.1.9
-  resolution: "@gardenfi/react-hooks@npm:2.1.9"
+"@gardenfi/react-hooks@npm:2.1.12":
+  version: 2.1.12
+  resolution: "@gardenfi/react-hooks@npm:2.1.12"
   dependencies:
     "@catalogfi/wallets": "npm:^0.2.59"
-    "@gardenfi/core": "npm:2.1.8"
-    "@gardenfi/orderbook": "npm:2.1.4-beta.4"
+    "@gardenfi/core": "npm:2.1.11"
+    "@gardenfi/orderbook": "npm:2.1.7"
     "@gardenfi/utils": "npm:2.1.3"
     react: "npm:^18.3.1"
     starknet: "npm:6.23.1"
-  checksum: 10c0/a0e8057a9eb145bb0fe2cb8acdefeb192676e2bf0aba4f75913cbaaade09d5b32a09561829ad0da2bb16615854e0293f1efce4f4ae88f9e66413609631382efe
+  checksum: 10c0/131fb3920984e87a207057e87a289e0ae1d61cdcc66197f0e60e3211966f4c4148775a380c0051e93b55c07c5638a3771cef6822ed006ec6cb0dad4e897078eb
   languageName: node
   linkType: hard
 
@@ -354,9 +341,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gardenfi/wallet-connectors@npm:2.0.5":
-  version: 2.0.5
-  resolution: "@gardenfi/wallet-connectors@npm:2.0.5"
+"@gardenfi/wallet-connectors@npm:2.0.8":
+  version: 2.0.8
+  resolution: "@gardenfi/wallet-connectors@npm:2.0.8"
   dependencies:
     "@catalogfi/utils": "npm:^0.1.11"
     "@catalogfi/wallets": "npm:^0.2.54"
@@ -365,7 +352,7 @@ __metadata:
     bitcoinjs-lib: "npm:^6.1.7"
     react: "npm:^18.3.1"
     tiny-secp256k1: "npm:^2.2.3"
-  checksum: 10c0/fb71f40e84210e349dcb7c90d7513a99b3c4c0140e207bc58906f3a7e53ca8c91102b683c51a9c72fabaceb3a33d038f67f2b000a69935239b369c9d6febec4f
+  checksum: 10c0/8c190a9872896b971972fe3ebb82a6f29816396b6375171c663d5bad04a4921d1e5cb4cfde91354afdae91a1ccb09df1b73709e8588cb739529ede6b006a4957
   languageName: node
   linkType: hard
 
@@ -1200,16 +1187,16 @@ __metadata:
   linkType: hard
 
 "@reown/appkit-adapter-wagmi@npm:^1.6.5":
-  version: 1.7.6
-  resolution: "@reown/appkit-adapter-wagmi@npm:1.7.6"
+  version: 1.7.5
+  resolution: "@reown/appkit-adapter-wagmi@npm:1.7.5"
   dependencies:
-    "@reown/appkit": "npm:1.7.6"
-    "@reown/appkit-common": "npm:1.7.6"
-    "@reown/appkit-controllers": "npm:1.7.6"
-    "@reown/appkit-polyfills": "npm:1.7.6"
-    "@reown/appkit-scaffold-ui": "npm:1.7.6"
-    "@reown/appkit-utils": "npm:1.7.6"
-    "@reown/appkit-wallet": "npm:1.7.6"
+    "@reown/appkit": "npm:1.7.5"
+    "@reown/appkit-common": "npm:1.7.5"
+    "@reown/appkit-controllers": "npm:1.7.5"
+    "@reown/appkit-polyfills": "npm:1.7.5"
+    "@reown/appkit-scaffold-ui": "npm:1.7.5"
+    "@reown/appkit-utils": "npm:1.7.5"
+    "@reown/appkit-wallet": "npm:1.7.5"
     "@wagmi/connectors": "npm:>=5.7.11"
     "@walletconnect/universal-provider": "npm:2.20.2"
     valtio: "npm:1.13.2"
@@ -1220,7 +1207,7 @@ __metadata:
   dependenciesMeta:
     "@wagmi/connectors":
       optional: true
-  checksum: 10c0/1948f91463d8a579af12bba92c64fa11731fda9b533f0c49b2cddec4f7c088bf193197af392e165604faf21c59e883352960ab5449f7a437118ccdae9a9d95ea
+  checksum: 10c0/d2c1ba4a4195d4d795290aee336029c3d04139392b9ec4aa02d293d6649cf8fa8f8d2782c5c7d975cc9a909867cae67b60c0b22eabf14a0fa947004274f930df
   languageName: node
   linkType: hard
 
@@ -1235,14 +1222,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@reown/appkit-common@npm:1.7.6":
-  version: 1.7.6
-  resolution: "@reown/appkit-common@npm:1.7.6"
+"@reown/appkit-common@npm:1.7.5":
+  version: 1.7.5
+  resolution: "@reown/appkit-common@npm:1.7.5"
   dependencies:
     big.js: "npm:6.2.2"
     dayjs: "npm:1.11.13"
     viem: "npm:>=2.29.0"
-  checksum: 10c0/bcad99d6ee39590f080712487b33658bb5ef193e3b53ba6174ddcdd02938723af1f09b371b7bde5bc2f5c06daf680453b6f70e1adf529bbcce8deb50ed4e135f
+  checksum: 10c0/d5957497fab233c0d6dc571019ed14aa999afdd8666f7ef29e60d0d68eb02b0db518640d94934b2eeaa77b064e709f36f20e6c17f8eef96351fa07977c6342d3
   languageName: node
   linkType: hard
 
@@ -1259,30 +1246,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@reown/appkit-controllers@npm:1.7.6":
-  version: 1.7.6
-  resolution: "@reown/appkit-controllers@npm:1.7.6"
+"@reown/appkit-controllers@npm:1.7.5":
+  version: 1.7.5
+  resolution: "@reown/appkit-controllers@npm:1.7.5"
   dependencies:
-    "@reown/appkit-common": "npm:1.7.6"
-    "@reown/appkit-wallet": "npm:1.7.6"
+    "@reown/appkit-common": "npm:1.7.5"
+    "@reown/appkit-wallet": "npm:1.7.5"
     "@walletconnect/universal-provider": "npm:2.20.2"
     valtio: "npm:1.13.2"
     viem: "npm:>=2.29.0"
-  checksum: 10c0/a974bb7202773bed57a066e2d11190ff43e0242cd209d228fe41a5237a2bba90da6c10dee527e4307d928e4c39c964f713ec884a0524b7ed37bebeeac59dbe98
+  checksum: 10c0/3c856c8792e316999d24af983350d42de386b0e55f53eac3717a5ff3f12287c4638a3d19964cbbf264b1e0f10632f81bee2899d1d697f3cb361538f77a3f5272
   languageName: node
   linkType: hard
 
-"@reown/appkit-pay@npm:1.7.6":
-  version: 1.7.6
-  resolution: "@reown/appkit-pay@npm:1.7.6"
+"@reown/appkit-pay@npm:1.7.5":
+  version: 1.7.5
+  resolution: "@reown/appkit-pay@npm:1.7.5"
   dependencies:
-    "@reown/appkit-common": "npm:1.7.6"
-    "@reown/appkit-controllers": "npm:1.7.6"
-    "@reown/appkit-ui": "npm:1.7.6"
-    "@reown/appkit-utils": "npm:1.7.6"
+    "@reown/appkit-common": "npm:1.7.5"
+    "@reown/appkit-controllers": "npm:1.7.5"
+    "@reown/appkit-ui": "npm:1.7.5"
+    "@reown/appkit-utils": "npm:1.7.5"
     lit: "npm:3.3.0"
     valtio: "npm:1.13.2"
-  checksum: 10c0/306c32d4002895276d1be65f6c237d6b5e64ba69632c26615f5388a298ab538042165d1135e3bccc3a485287df72979d7bd436334004885c389280f88fea3946
+  checksum: 10c0/5ad24e0b0a020b67a7da9c9a406ecb75e1525416ac7d0e3f4ebfc24b80ff29351574d3652ab9dd94f00a53b35f3a841909b8eb32c52b4562ca07b836f1edacf2
   languageName: node
   linkType: hard
 
@@ -1295,12 +1282,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@reown/appkit-polyfills@npm:1.7.6":
-  version: 1.7.6
-  resolution: "@reown/appkit-polyfills@npm:1.7.6"
+"@reown/appkit-polyfills@npm:1.7.5":
+  version: 1.7.5
+  resolution: "@reown/appkit-polyfills@npm:1.7.5"
   dependencies:
     buffer: "npm:6.0.3"
-  checksum: 10c0/059ed7e07470ecdf77d17cff3bf5c7cc554880d13d6d77c167390c0b192e6b35760851e1376448548e9da0002888ed7ba6a97640e94672425d5036d37e5121a3
+  checksum: 10c0/fb7f8c8253289a05700e3b2b059ef2823c977baaaf12486e6d97284d83aed3ebedfee5654ef00b9d63d6c1863e87ea11d03d2d333b90a3eeb7e683d175d9cb73
   languageName: node
   linkType: hard
 
@@ -1318,17 +1305,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@reown/appkit-scaffold-ui@npm:1.7.6":
-  version: 1.7.6
-  resolution: "@reown/appkit-scaffold-ui@npm:1.7.6"
+"@reown/appkit-scaffold-ui@npm:1.7.5":
+  version: 1.7.5
+  resolution: "@reown/appkit-scaffold-ui@npm:1.7.5"
   dependencies:
-    "@reown/appkit-common": "npm:1.7.6"
-    "@reown/appkit-controllers": "npm:1.7.6"
-    "@reown/appkit-ui": "npm:1.7.6"
-    "@reown/appkit-utils": "npm:1.7.6"
-    "@reown/appkit-wallet": "npm:1.7.6"
+    "@reown/appkit-common": "npm:1.7.5"
+    "@reown/appkit-controllers": "npm:1.7.5"
+    "@reown/appkit-ui": "npm:1.7.5"
+    "@reown/appkit-utils": "npm:1.7.5"
+    "@reown/appkit-wallet": "npm:1.7.5"
     lit: "npm:3.3.0"
-  checksum: 10c0/6404fa88e6ccc75ace3a72cb96f357d9a5be938c835b605bf01d7c38dcb76b387398eceb5d346817e34f83978a3ed2a31db18f7cd24bbf269814b34f89494c17
+  checksum: 10c0/1cbe187b0eace367fdf60f7bf7f492a0a7bc178c946be00bd75499f2c7f34af9da04c4f083dfd65d84711ca29f68e3b7f88179bbe4f2f5dc793527ba4472dccf
   languageName: node
   linkType: hard
 
@@ -1345,16 +1332,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@reown/appkit-ui@npm:1.7.6":
-  version: 1.7.6
-  resolution: "@reown/appkit-ui@npm:1.7.6"
+"@reown/appkit-ui@npm:1.7.5":
+  version: 1.7.5
+  resolution: "@reown/appkit-ui@npm:1.7.5"
   dependencies:
-    "@reown/appkit-common": "npm:1.7.6"
-    "@reown/appkit-controllers": "npm:1.7.6"
-    "@reown/appkit-wallet": "npm:1.7.6"
+    "@reown/appkit-common": "npm:1.7.5"
+    "@reown/appkit-controllers": "npm:1.7.5"
+    "@reown/appkit-wallet": "npm:1.7.5"
     lit: "npm:3.3.0"
     qrcode: "npm:1.5.3"
-  checksum: 10c0/75b2672578e29120c5853a2cc5c367f6fac0bd0801a348c754cdc0cf16d6ac3ba5f0cb86520dfcb79c407663cd9cea68dde6636d0fd244b4739b8e64fe911fa4
+  checksum: 10c0/7baeea00d875155290e650efcd000b1277aea6c40a8da2f5b365a7a29d88f6d8b70610d80cabca2f40c66e4a03b225a132c0964e03739b6ea24a0a14093131e5
   languageName: node
   linkType: hard
 
@@ -1376,35 +1363,35 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@reown/appkit-utils@npm:1.7.6":
-  version: 1.7.6
-  resolution: "@reown/appkit-utils@npm:1.7.6"
+"@reown/appkit-utils@npm:1.7.5":
+  version: 1.7.5
+  resolution: "@reown/appkit-utils@npm:1.7.5"
   dependencies:
-    "@reown/appkit-common": "npm:1.7.6"
-    "@reown/appkit-controllers": "npm:1.7.6"
-    "@reown/appkit-polyfills": "npm:1.7.6"
-    "@reown/appkit-wallet": "npm:1.7.6"
+    "@reown/appkit-common": "npm:1.7.5"
+    "@reown/appkit-controllers": "npm:1.7.5"
+    "@reown/appkit-polyfills": "npm:1.7.5"
+    "@reown/appkit-wallet": "npm:1.7.5"
     "@walletconnect/logger": "npm:2.1.2"
     "@walletconnect/universal-provider": "npm:2.20.2"
     valtio: "npm:1.13.2"
     viem: "npm:>=2.29.0"
   peerDependencies:
     valtio: 1.13.2
-  checksum: 10c0/efbd8e6865f23b8ba86bbf812745347c76aebd12cc899a46fac15f5c376bb796820bf5f893d4fc7282ecbdeacb349236f03e6f1237174969ae35e31d640405f3
+  checksum: 10c0/dfebc2c4bbe8fe6e13f5117079c90414bff282dd64c18835b4436cae6a64948e2fd67cfc60d107648a6b92a720964b7ca4e2e1604d80ad9f7dc69f3d402645ce
   languageName: node
   linkType: hard
 
 "@reown/appkit-wallet-button@npm:^1.6.5":
-  version: 1.7.6
-  resolution: "@reown/appkit-wallet-button@npm:1.7.6"
+  version: 1.7.5
+  resolution: "@reown/appkit-wallet-button@npm:1.7.5"
   dependencies:
-    "@reown/appkit-common": "npm:1.7.6"
-    "@reown/appkit-controllers": "npm:1.7.6"
-    "@reown/appkit-ui": "npm:1.7.6"
-    "@reown/appkit-utils": "npm:1.7.6"
+    "@reown/appkit-common": "npm:1.7.5"
+    "@reown/appkit-controllers": "npm:1.7.5"
+    "@reown/appkit-ui": "npm:1.7.5"
+    "@reown/appkit-utils": "npm:1.7.5"
     lit: "npm:3.3.0"
     valtio: "npm:1.13.2"
-  checksum: 10c0/30106ed257e8f8e036bc3bbecb64acfb56aee7eefd936d86515c353696b9dbeaa7bc8396fcbcf5570a81c9bbfdee6aa22a507e4c03e412cfeb5c152d2fbb9e2f
+  checksum: 10c0/24d707f40a6885fecfafffc3be274da6e33e767479d0a92c2aa41f365b2e1977df9a3c0327b4f0aa1bd387fc7b7944868b9e26a65ecb1819c2d87b2e9c6219e3
   languageName: node
   linkType: hard
 
@@ -1420,15 +1407,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@reown/appkit-wallet@npm:1.7.6":
-  version: 1.7.6
-  resolution: "@reown/appkit-wallet@npm:1.7.6"
+"@reown/appkit-wallet@npm:1.7.5":
+  version: 1.7.5
+  resolution: "@reown/appkit-wallet@npm:1.7.5"
   dependencies:
-    "@reown/appkit-common": "npm:1.7.6"
-    "@reown/appkit-polyfills": "npm:1.7.6"
+    "@reown/appkit-common": "npm:1.7.5"
+    "@reown/appkit-polyfills": "npm:1.7.5"
     "@walletconnect/logger": "npm:2.1.2"
     zod: "npm:3.22.4"
-  checksum: 10c0/801021bb7e7e413507baad2355cb64d2d34a25b0a34087f33705be486c22d21163e8ad6ef651a688455c034dc47952c348e21d4638ec3cf18a9272787ddbd673
+  checksum: 10c0/2eb5ffa61a90fa631e0e01649af029075d567e4063cce4e3acca13cfaf2f5b0fe4d1bfd973127896efeb1eeb5fda8599877fac4c6915f8de87c8903fb7fdbeb9
   languageName: node
   linkType: hard
 
@@ -1452,24 +1439,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@reown/appkit@npm:1.7.6, @reown/appkit@npm:^1.6.5":
-  version: 1.7.6
-  resolution: "@reown/appkit@npm:1.7.6"
+"@reown/appkit@npm:1.7.5, @reown/appkit@npm:^1.6.5":
+  version: 1.7.5
+  resolution: "@reown/appkit@npm:1.7.5"
   dependencies:
-    "@reown/appkit-common": "npm:1.7.6"
-    "@reown/appkit-controllers": "npm:1.7.6"
-    "@reown/appkit-pay": "npm:1.7.6"
-    "@reown/appkit-polyfills": "npm:1.7.6"
-    "@reown/appkit-scaffold-ui": "npm:1.7.6"
-    "@reown/appkit-ui": "npm:1.7.6"
-    "@reown/appkit-utils": "npm:1.7.6"
-    "@reown/appkit-wallet": "npm:1.7.6"
+    "@reown/appkit-common": "npm:1.7.5"
+    "@reown/appkit-controllers": "npm:1.7.5"
+    "@reown/appkit-pay": "npm:1.7.5"
+    "@reown/appkit-polyfills": "npm:1.7.5"
+    "@reown/appkit-scaffold-ui": "npm:1.7.5"
+    "@reown/appkit-ui": "npm:1.7.5"
+    "@reown/appkit-utils": "npm:1.7.5"
+    "@reown/appkit-wallet": "npm:1.7.5"
     "@walletconnect/types": "npm:2.20.2"
     "@walletconnect/universal-provider": "npm:2.20.2"
     bs58: "npm:6.0.0"
     valtio: "npm:1.13.2"
     viem: "npm:>=2.29.0"
-  checksum: 10c0/466ee45f5459e22e23aa2ae00c4584263f325b9787c5a23c09ef46cc96a688bf3691bb5ff4ddf56d96cb8442c61167f19400d200947f3b45d381273f3ec7191f
+  checksum: 10c0/429bf58a567d4350859395103cf3f3144936b66a6dfdb5b95b894744151491778c4be2fe330f3bb10fa65297927284451a1cae3614867e0f9642c2b21524afe5
   languageName: node
   linkType: hard
 
@@ -1849,10 +1836,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/query-core@npm:5.76.0, @tanstack/query-core@npm:^5.76.0":
+"@tanstack/query-core@npm:5.76.0":
   version: 5.76.0
   resolution: "@tanstack/query-core@npm:5.76.0"
   checksum: 10c0/970cc783838bf7e30acbad476c72e4bb3b302c15525152cfcf5ffef8b185537e780b608e3f77793cb355b49cc98a9de597d978d400df44dbd550cba78742d67c
+  languageName: node
+  linkType: hard
+
+"@tanstack/query-core@npm:^5.80.10":
+  version: 5.80.10
+  resolution: "@tanstack/query-core@npm:5.80.10"
+  checksum: 10c0/6391f4439f1f4676f5efeb07271e6b0b1418bd1192779f55cac537f0b35ec31c729eb43a30e0269534328c259c3ed6dd2f31555c42c68b6dd0c9ede410d46eb1
   languageName: node
   linkType: hard
 
@@ -2240,7 +2234,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wagmi/core@npm:2.17.2, @wagmi/core@npm:^2.17.2":
+"@wagmi/core@npm:2.17.2":
   version: 2.17.2
   resolution: "@wagmi/core@npm:2.17.2"
   dependencies:
@@ -2257,6 +2251,26 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/1f28545efa1e740f9b9253139de8df58e9b0b5d6c0c9259e0f9ba2999947816d0ab9ae18e88f995a131beb94c8443fede49b753147ab8d6bb191f53984d2a524
+  languageName: node
+  linkType: hard
+
+"@wagmi/core@npm:^2.17.3":
+  version: 2.17.3
+  resolution: "@wagmi/core@npm:2.17.3"
+  dependencies:
+    eventemitter3: "npm:5.0.1"
+    mipd: "npm:0.0.7"
+    zustand: "npm:5.0.0"
+  peerDependencies:
+    "@tanstack/query-core": ">=5.0.0"
+    typescript: ">=5.0.4"
+    viem: 2.x
+  peerDependenciesMeta:
+    "@tanstack/query-core":
+      optional: true
+    typescript:
+      optional: true
+  checksum: 10c0/128875066323c87242293cfe5b22fe596dd8a55c79efeb2a7b36b6a1acd549e217cdb30215119bd203580b71118cd197274eed83c120dce5846b1894140b79be
   languageName: node
   linkType: hard
 
@@ -3031,7 +3045,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:^1.7.9, axios@npm:^1.9.0":
+"axios@npm:^1.10.0":
+  version: 1.10.0
+  resolution: "axios@npm:1.10.0"
+  dependencies:
+    follow-redirects: "npm:^1.15.6"
+    form-data: "npm:^4.0.0"
+    proxy-from-env: "npm:^1.1.0"
+  checksum: 10c0/2239cb269cc789eac22f5d1aabd58e1a83f8f364c92c2caa97b6f5cbb4ab2903d2e557d9dc670b5813e9bcdebfb149e783fb8ab3e45098635cd2f559b06bd5d8
+  languageName: node
+  linkType: hard
+
+"axios@npm:^1.7.9":
   version: 1.9.0
   resolution: "axios@npm:1.9.0"
   dependencies:
@@ -8211,17 +8236,17 @@ __metadata:
   dependencies:
     "@bitcoinerlab/secp256k1": "npm:^1.2.0"
     "@eslint/eslintrc": "npm:^3"
-    "@gardenfi/core": "npm:2.1.8"
+    "@gardenfi/core": "npm:2.1.11"
     "@gardenfi/garden-book": "npm:^0.1.85"
-    "@gardenfi/orderbook": "npm:2.1.6"
-    "@gardenfi/react-hooks": "npm:2.1.9"
+    "@gardenfi/orderbook": "npm:2.1.7"
+    "@gardenfi/react-hooks": "npm:2.1.12"
     "@gardenfi/utils": "npm:^2.1.3"
-    "@gardenfi/wallet-connectors": "npm:2.0.5"
+    "@gardenfi/wallet-connectors": "npm:2.0.8"
     "@reown/appkit": "npm:^1.6.5"
     "@reown/appkit-adapter-wagmi": "npm:^1.6.5"
     "@reown/appkit-wallet-button": "npm:^1.6.5"
     "@tailwindcss/postcss": "npm:^4.0.0"
-    "@tanstack/query-core": "npm:^5.76.0"
+    "@tanstack/query-core": "npm:^5.80.10"
     "@tanstack/react-query": "npm:^5.65.1"
     "@types/debug": "npm:^4.1.12"
     "@types/json5": "npm:^0.0.30"
@@ -8229,10 +8254,10 @@ __metadata:
     "@types/node": "npm:22.10.10"
     "@types/react": "npm:19.0.0"
     "@types/react-dom": "npm:^19"
-    "@wagmi/core": "npm:^2.17.2"
+    "@wagmi/core": "npm:^2.17.3"
     "@wasm-tool/wasm-pack-plugin": "npm:^1.7.0"
     autoprefixer: "npm:^10.4.20"
-    axios: "npm:^1.9.0"
+    axios: "npm:^1.10.0"
     bignumber.js: "npm:^9.3.0"
     eslint: "npm:^9"
     eslint-config-next: "npm:15.1.6"

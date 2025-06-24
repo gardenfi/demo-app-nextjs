@@ -4,17 +4,24 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useGarden } from "@gardenfi/react-hooks";
 import { ordersStore } from "@/store/ordersStore";
 import { blockNumberStore } from "@/store/blockNumberStore";
-import { BlockchainType, MatchedOrder } from "@gardenfi/orderbook";
-import { ParseOrderStatus, toXOnly } from "@gardenfi/core";
+import { MatchedOrder, BlockchainType } from "@gardenfi/orderbook";
+import { ParseOrderStatus } from "@gardenfi/core";
 import { TransactionRow } from "./TransactionRow";
 import { assetInfoStore } from "@/store/assetInfoStore";
-import { with0x } from "@gardenfi/utils";
 import { useAccount } from "wagmi";
 
 const Transaction: React.FC = () => {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [isLoadingOrders, setIsLoadingOrders] = useState(false);
-  const { orderBook } = useGarden();
+  const [connectedWallets, setConnectedWallets] = useState<
+    Record<BlockchainType, string>
+  >({
+    Bitcoin: "",
+    EVM: "",
+    Starknet: "",
+  });
+
+  const { garden, orderBook } = useGarden();
   const { address: evmAddress } = useAccount();
   const { orders, fetchAndSetOrders, totalItems, loadMore } = ordersStore().ordersHistory;
   const { fetchAndSetBlockNumbers, blockNumbers } = blockNumberStore();
@@ -36,11 +43,12 @@ const Transaction: React.FC = () => {
   const handleLoadMore = async () => {
     if (!orderBook) return;
     setIsLoadingMore(true);
-    await loadMore(orderBook, connectedWallets).finally(() => {
-      setIsLoadingMore(false);
-    });
+    await loadMore(orderBook, connectedWallets);
+    setIsLoadingMore(false);
   };
 
+  const toXOnly = (pubKey: string) =>
+    pubKey.length === 64 ? pubKey : pubKey.slice(2);
   const parseStatus = (order: MatchedOrder) => {
     if (!blockNumbers) return;
     const { source_swap, destination_swap } = order;
@@ -66,20 +74,16 @@ const Transaction: React.FC = () => {
       try {
         isFetching = true;
         await fetchAndSetBlockNumbers();
-        if (garden) {
-          garden.btcWallet?.getPublicKey().then((publicKey) => {
-            setConnectedWallets({
-              Bitcoin: toXOnly(publicKey),
-              EVM: with0x(evmAddress ?? ""),
-              Starknet: "",
-            });
-            fetchAndSetOrders(orderBook, {
-              Bitcoin: toXOnly(publicKey),
-              EVM: with0x(evmAddress ?? ""),
-              Starknet: "",
-            })
-          });
-        }
+        garden.btcWallet?.getPublicKey().then((publicKey) => {
+        setConnectedWallets({
+          Bitcoin: toXOnly(publicKey),
+          EVM: evmAddress ?? "",
+        });
+        fetchAndSetOrders(orderBook, {
+          Bitcoin: toXOnly(publicKey),
+          EVM: evmAddress ?? ""
+        });
+      });
       } finally {
         isFetching = false;
       }
@@ -122,7 +126,40 @@ const Transaction: React.FC = () => {
           className={`w-full p-2 cursor-pointer text-white rounded-lg ${isLoadingMore
             ? "bg-gray-700 cursor-not-allowed"
             : "bg-gray-900 hover:bg-gray-700"
+      <h1 className="text-xl font-bold">Transaction History</h1>
+      <div className="flex flex-col overflow-y-auto h-full max-h-[inherit] scrollbar-hide bg-gray-700 rounded-2xl">
+        {isLoadingOrders ? (
+          <div className="p-6 text-center">Loading...</div>
+        ) : orders.length === 0 ? (
+          <div className="p-6 text-center">No transactions found.</div>
+        ) : (
+          orders.map((order, index) => (
+            <div key={index} className="w-full">
+              <TransactionRow
+                order={order}
+                status={parseStatus(order)}
+                isLast={index === orders.length - 1}
+                isFirst={index === 0}
+              />
+              {index !== orders.length - 1 ? (
+                <div className="bg-gray-900 w-full h-px"></div>
+              ) : null}
+            </div>
+          ))
+        )}
+      </div>
+      {showLoadMore && (
+        <button
+          onClick={handleLoadMore}
+          className={`w-full p-2 cursor-pointer text-white rounded-lg ${isLoadingMore
+            ? "bg-gray-700 cursor-not-allowed"
+            : "bg-gray-900 hover:bg-gray-700"
             }`}
+        >
+          {isLoadingMore ? "Loading..." : "Load More"}
+        </button>
+      )}
+    </div>
         >
           {isLoadingMore ? "Loading..." : "Load More"}
         </button>
